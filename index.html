@@ -410,10 +410,162 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
+
+    /* Live date/time and appearance controls */
+    .utility-shell { padding-top: 14px; }
+    .utility-toolbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      box-shadow: 0 7px 22px rgba(16,46,102,.045);
+      animation: utilityEnter .55s ease both;
+      transition: background-color .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+    .clock-panel { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .clock-symbol {
+      width: 42px; height: 42px; flex: 0 0 42px;
+      display: grid; place-items: center;
+      border-radius: 13px;
+      color: var(--alfa-blue);
+      background: var(--soft-blue);
+      font-size: 20px;
+    }
+    .clock-copy { min-width: 0; }
+    .clock-date { display: block; color: var(--text); font-size: 12px; font-weight: 800; line-height: 1.5; }
+    .clock-meta { display: flex; align-items: center; gap: 7px; margin-top: 3px; color: var(--muted); font-size: 9px; font-weight: 700; }
+    .clock-live-dot {
+      width: 7px; height: 7px; flex: 0 0 7px;
+      border-radius: 50%; background: #1B9A69;
+      box-shadow: 0 0 0 0 rgba(27,154,105,.28);
+      animation: livePulse 2s ease-out infinite;
+    }
+    .clock-time {
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: var(--alfa-blue);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 42px; padding: 8px 14px;
+      border: 1px solid var(--line); border-radius: 11px;
+      color: var(--text); background: var(--page);
+      font-size: 11px; font-weight: 800;
+      transition: transform .2s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
+      white-space: nowrap;
+    }
+    .theme-toggle:hover { transform: translateY(-2px); border-color: var(--alfa-blue); }
+    .theme-toggle:focus-visible { outline: 3px solid rgba(16,46,102,.25); outline-offset: 3px; }
+    .theme-toggle-icon { font-size: 17px; line-height: 1; }
+
+    body, .fact, .section, .program-card, .contact-section, .guide,
+    .search-input, .filter-btn, .guide-step, .empty-state {
+      transition: background-color .28s ease, color .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+
+    body.dark-theme {
+      color-scheme: dark;
+      --alfa-blue: #91B9F2;
+      --page: #0B1220;
+      --surface: #141F30;
+      --text: #E7EDF6;
+      --muted: #A3B0C2;
+      --line: #2A394E;
+      --soft-blue: #1C2D47;
+      --soft-red: #3A202D;
+      --shadow: 0 12px 34px rgba(0,0,0,.24);
+    }
+    body.dark-theme .utility-toolbar,
+    body.dark-theme .fact,
+    body.dark-theme .program-card,
+    body.dark-theme .contact-section,
+    body.dark-theme .guide { background-color: var(--surface); }
+    body.dark-theme .section {
+      background-color: #101A2A;
+      background-image: linear-gradient(rgba(11,18,32,.94), rgba(11,18,32,.97));
+    }
+    body.dark-theme .search-input,
+    body.dark-theme .filter-btn {
+      color: var(--text);
+      background: #111B2A;
+      border-color: var(--line);
+    }
+    body.dark-theme .filter-btn:hover,
+    body.dark-theme .filter-btn.active {
+      color: #fff; background: #31588A; border-color: #31588A;
+    }
+    body.dark-theme .program-card:hover { border-color: #506783; }
+    body.dark-theme .material-pending {
+      color: #AAB6C7; background: #1B293B; border-color: #34465E;
+    }
+    body.dark-theme .empty-state {
+      color: var(--muted); background: var(--surface); border-color: #50617A;
+    }
+    body.dark-theme .guide-step { background: #1B293D; }
+    body.dark-theme .step-number { background: #31588A; }
+    body.dark-theme .guide-step:nth-child(2) .step-number { background: var(--alfa-red); }
+
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(27,154,105,.28); }
+      70% { box-shadow: 0 0 0 7px rgba(27,154,105,0); }
+      100% { box-shadow: 0 0 0 0 rgba(27,154,105,0); }
+    }
+    @keyframes utilityEnter {
+      from { opacity: 0; transform: translateY(-7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 620px) {
+      .utility-shell { padding-top: 10px; }
+      .utility-toolbar { min-height: 64px; padding: 9px 10px; gap: 8px; }
+      .clock-panel { gap: 9px; }
+      .clock-symbol { width: 36px; height: 36px; flex-basis: 36px; border-radius: 10px; font-size: 17px; }
+      .clock-date { font-size: 10px; }
+      .clock-meta { font-size: 8px; }
+      .clock-time { font-size: 14px; letter-spacing: .5px; }
+      .theme-toggle { min-height: 38px; padding: 7px 9px; gap: 6px; font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .utility-toolbar { animation: none; }
+      .clock-live-dot { animation: none; }
+      .theme-toggle, .utility-toolbar { transition: none; }
+    }
+
   </style>
 </head>
 
 <body>
+
+<div class="container utility-shell">
+  <section class="utility-toolbar" aria-label="إعدادات العرض والتاريخ والوقت">
+    <div class="clock-panel">
+      <span class="clock-symbol" aria-hidden="true">◷</span>
+      <div class="clock-copy">
+        <span class="clock-date" id="cairoDate">جارٍ تحميل التاريخ...</span>
+        <div class="clock-meta">
+          <span class="clock-live-dot" aria-hidden="true"></span>
+          <span>التوقيت المحلي للقاهرة</span>
+          <span aria-hidden="true">•</span>
+          <time class="clock-time" id="cairoTime" aria-live="off">--:--:--</time>
+        </div>
+      </div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن" aria-pressed="false">
+      <span class="theme-toggle-icon" id="themeToggleIcon" aria-hidden="true">☾</span>
+      <span id="themeToggleLabel">الوضع الداكن</span>
+    </button>
+  </section>
+</div>
 <main class="container" id="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
@@ -587,6 +739,55 @@
         renderPrograms();
       });
     });
+
+
+    // Live Cairo date and time, plus a user-controlled light/dark appearance.
+    const cairoDateElement = document.getElementById('cairoDate');
+    const cairoTimeElement = document.getElementById('cairoTime');
+    const cairoDateFormatter = new Intl.DateTimeFormat('ar-EG', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+      timeZone: 'Africa/Cairo'
+    });
+    const cairoTimeFormatter = new Intl.DateTimeFormat('ar-EG', {
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hourCycle: 'h23', timeZone: 'Africa/Cairo'
+    });
+
+    function updateCairoClock() {
+      const now = new Date();
+      cairoDateElement.textContent = cairoDateFormatter.format(now);
+      cairoTimeElement.textContent = cairoTimeFormatter.format(now);
+      cairoTimeElement.dateTime = now.toISOString();
+    }
+    updateCairoClock();
+    window.setInterval(updateCairoClock, 1000);
+
+    const themeToggle = document.getElementById('themeToggle');
+    const themeToggleIcon = document.getElementById('themeToggleIcon');
+    const themeToggleLabel = document.getElementById('themeToggleLabel');
+
+    function setPortalTheme(theme, persist = true) {
+      const isDark = theme === 'dark';
+      document.body.classList.toggle('dark-theme', isDark);
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن');
+      themeToggleIcon.textContent = isDark ? '☀' : '☾';
+      themeToggleLabel.textContent = isDark ? 'الوضع الفاتح' : 'الوضع الداكن';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0B1220' : '#102E66');
+      if (persist) {
+        try { window.localStorage.setItem('alfa-hse-portal-theme', theme); } catch (error) { /* storage may be unavailable in embeds */ }
+      }
+    }
+
+    let savedPortalTheme = 'light';
+    try {
+      savedPortalTheme = window.localStorage.getItem('alfa-hse-portal-theme') === 'dark' ? 'dark' : 'light';
+    } catch (error) { /* use light mode when storage is unavailable */ }
+    setPortalTheme(savedPortalTheme, false);
+    themeToggle.addEventListener('click', () => {
+      setPortalTheme(document.body.classList.contains('dark-theme') ? 'light' : 'dark');
+    });
+
 
     renderPrograms();
   </script>
